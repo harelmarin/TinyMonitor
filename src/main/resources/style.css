@@ -1,23 +1,41 @@
 .main-container {
-    -fx-background-color: #2c3e50;
+    -fx-background-color: #0f1117;
 }
 
 .header-text {
-    -fx-font-size: 18px;
+    -fx-font-size: 11px;
     -fx-font-weight: bold;
-    -fx-text-fill: #ecf0f1;
+    -fx-text-fill: #8b949e;
+    -fx-padding: 0 0 10 0;
 }
 
 .label {
-    -fx-text-fill: #bdc3c7;
-    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-text-fill: #8b949e;
+    -fx-font-family: "Inter", "Segoe UI", sans-serif;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
 }
 
-.progress-bar .bar {
-    -fx-background-color: #3498db;
-    -fx-background-insets: 0;
+.value-label {
+    -fx-text-fill: #c9d1d9;
+    -fx-font-family: "Inter", "Segoe UI", sans-serif;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.progress-bar {
+    -fx-pref-height: 8px;
+    -fx-min-width: 200px;
+    -fx-max-width: 200px;
+    -fx-accent: #58a6ff;
+    -fx-control-inner-background: #21262d;
 }
 
 .progress-bar .track {
-    -fx-background-color: #34495e;
+    -fx-background-color: #21262d;
+    -fx-background-radius: 4;
+}
+
+.progress-bar .bar {
+    -fx-background-radius: 4;
 }
