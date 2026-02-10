@@ -49,14 +49,19 @@ public class MainWindow {
 
         Label gpuLabel = new Label("GPU: --");
 
+        Label localIpLabel = new Label("Local IP: --");
+        localIpLabel.getStyleClass().add("label");
+
         Label batteryValue = new Label("--%");
         ProgressBar batteryBar = new ProgressBar(0);
         VBox batteryBox = createStatBox("BATTERY", batteryValue, batteryBar);
 
         controller = new MainController(osLabel, uptimeLabel, cpuValue, cpuBar, ramValue, ramBar,
-                diskValue, diskBar, gpuLabel, batteryValue, batteryBar);
+                diskValue, diskBar, gpuLabel, localIpLabel,
+                batteryValue, batteryBar);
 
-        root.getChildren().addAll(titleLabel, osLabel, uptimeLabel, cpuBox, ramBox, diskBox, gpuLabel, batteryBox);
+        root.getChildren().addAll(titleLabel, osLabel, uptimeLabel, cpuBox, ramBox, diskBox, gpuLabel, localIpLabel,
+                batteryBox);
 
         Timeline timeline = new Timeline(
                 new KeyFrame(Duration.seconds(1), e -> controller.updateView(service.getCurrentStats())));

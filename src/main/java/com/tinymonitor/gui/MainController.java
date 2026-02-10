@@ -20,13 +20,15 @@ public class MainController {
     private final ProgressBar diskBar;
 
     private final Label gpuLabel;
+    private final Label localIpLabel;
 
     private final Label batteryValue;
     private final ProgressBar batteryBar;
 
     public MainController(Label osLabel, Label uptimeLabel, Label cpuValue, ProgressBar cpuBar,
             Label ramValue, ProgressBar ramBar, Label diskValue, ProgressBar diskBar,
-            Label gpuLabel, Label batteryValue, ProgressBar batteryBar) {
+            Label gpuLabel, Label localIpLabel,
+            Label batteryValue, ProgressBar batteryBar) {
         this.osLabel = osLabel;
         this.uptimeLabel = uptimeLabel;
         this.cpuValue = cpuValue;
@@ -36,6 +38,7 @@ public class MainController {
         this.diskValue = diskValue;
         this.diskBar = diskBar;
         this.gpuLabel = gpuLabel;
+        this.localIpLabel = localIpLabel;
         this.batteryValue = batteryValue;
         this.batteryBar = batteryBar;
     }
@@ -59,6 +62,7 @@ public class MainController {
         diskBar.setProgress(diskP);
 
         gpuLabel.setText("GPU: " + stats.getGpuName());
+        localIpLabel.setText("Local IP: " + stats.getLocalIp());
 
         if (stats.getBatteryLevel() >= 0) {
             double battP = Math.max(0, Math.min(1.0, stats.getBatteryLevel() / 100.0));

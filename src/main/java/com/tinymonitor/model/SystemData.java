@@ -1,7 +1,6 @@
 package com.tinymonitor.model;
 
 public class SystemData {
-
     private String osName;
     private String uptime;
     private String cpuName;
@@ -13,7 +12,8 @@ public class SystemData {
     private double diskTotalGb;
     private double diskUsagePercent;
     private String gpuName;
-    private double batteryLevel;
+    private String localIp;
+    private double batteryLevel; // -1 if no battery
 
     public SystemData() {
     }
@@ -104,6 +104,14 @@ public class SystemData {
 
     public void setGpuName(String gpuName) {
         this.gpuName = gpuName;
+    }
+
+    public String getLocalIp() {
+        return localIp;
+    }
+
+    public void setLocalIp(String localIp) {
+        this.localIp = localIp;
     }
 
     public double getBatteryLevel() {

@@ -8,6 +8,7 @@ import oshi.software.os.FileSystem;
 import oshi.software.os.OSFileStore;
 import oshi.software.os.OperatingSystem;
 
+import java.net.InetAddress;
 import java.util.List;
 
 public class HardwareService {
@@ -77,6 +78,9 @@ public class HardwareService {
             data.setGpuName("N/A");
         }
 
+        // IP Address (Local only)
+        data.setLocalIp(fetchLocalIp());
+
         // Battery
         List<PowerSource> powerSources = hal.getPowerSources();
         if (!powerSources.isEmpty()) {
@@ -86,5 +90,13 @@ public class HardwareService {
         }
 
         return data;
+    }
+
+    private String fetchLocalIp() {
+        try {
+            return InetAddress.getLocalHost().getHostAddress();
+        } catch (Exception e) {
+            return "N/A";
+        }
     }
 }
