@@ -1,17 +1,17 @@
-name: Multi-OS Build (EXE & DMG)
+name: Multi-OS Build & Release
 
 on:
   push:
     branches: [ main ]
-    tags:
-      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
     name: Build for ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
-    permissions:
-      contents: write
     strategy:
       matrix:
         os: [windows-latest, macos-latest]
@@ -45,13 +45,30 @@ jobs:
         with:
           name: TinyMonitor-${{ matrix.os }}
           path: dist/*
+          retention-days: 1
 
-      - name: Create Release and Upload Assets
-        uses: softprops/action-gh-release@v2
-        if: startsWith(github.ref, 'refs/tags/')
+  release:
+    name: Create Release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download All Artifacts
+        uses: actions/download-artifact@v4
         with:
+          path: artifacts
+
+      - name: List Artifacts (Debug)
+        run: ls -R artifacts
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Release v1.0.${{ github.run_number }}
+          draft: false
+          prerelease: false
           files: |
-            dist/*.exe
-            dist/*.dmg
+            artifacts/TinyMonitor-windows-latest/*.exe
+            artifacts/TinyMonitor-macos-latest/*.dmg
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
