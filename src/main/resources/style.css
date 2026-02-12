@@ -1,41 +1,88 @@
-.main-container {
-    -fx-background-color: #0f1117;
+.root {
+    -fx-background-color: #1e1e1e;
+    -fx-font-family: system;
 }
 
-.header-text {
-    -fx-font-size: 11px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #8b949e;
-    -fx-padding: 0 0 10 0;
+.main-container {
+    -fx-padding: 20px;
+    -fx-spacing: 15px;
+    -fx-background-color: #1e1e1e;
 }
 
 .label {
-    -fx-text-fill: #8b949e;
-    -fx-font-family: "Inter", "Segoe UI", sans-serif;
-    -fx-font-size: 10px;
-    -fx-font-weight: bold;
+    -fx-text-fill: #98989d;
+    -fx-font-size: 12px;
+    -fx-font-weight: normal;
+}
+
+.header-text {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14px;
+    -fx-font-weight: 700;
+    -fx-padding: 0 0 5 0;
 }
 
 .value-label {
-    -fx-text-fill: #c9d1d9;
-    -fx-font-family: "Inter", "Segoe UI", sans-serif;
-    -fx-font-size: 10px;
-    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+    -fx-font-family: system;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-font-features: "tnum";
 }
 
 .progress-bar {
-    -fx-pref-height: 8px;
+    -fx-pref-height: 6px;
     -fx-min-width: 200px;
     -fx-max-width: 200px;
-    -fx-accent: #58a6ff;
-    -fx-control-inner-background: #21262d;
+    -fx-background-color: transparent;
 }
 
 .progress-bar .track {
-    -fx-background-color: #21262d;
-    -fx-background-radius: 4;
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+    -fx-background-radius: 3px;
+    -fx-background-insets: 0;
 }
 
 .progress-bar .bar {
-    -fx-background-radius: 4;
+    -fx-background-color: #0a84ff;
+    -fx-background-radius: 3px;
+    -fx-background-insets: 0;
+    -fx-effect: null;
+}
+
+.action-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #0a84ff;
+    -fx-font-size: 11px;
+    -fx-cursor: hand;
+    -fx-border-color: #0a84ff;
+    -fx-border-radius: 4px;
+    -fx-padding: 2px 8px;
+}
+
+.action-button:hover {
+    -fx-background-color: rgba(10, 132, 255, 0.1);
+}
+
+.window-close-button {
+    -fx-background-color: #ff5f57;
+    -fx-text-fill: transparent;
+    -fx-font-size: 8px;
+    -fx-font-weight: bold;
+    -fx-pref-width: 12px;
+    -fx-pref-height: 12px;
+    -fx-min-width: 12px;
+    -fx-min-height: 12px;
+    -fx-max-width: 12px;
+    -fx-max-height: 12px;
+    -fx-background-radius: 50%;
+    -fx-border-color: #e33e32;
+    -fx-border-width: 0.5px;
+    -fx-border-radius: 50%;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.window-close-button:hover {
+    -fx-text-fill: #4c0102;
 }

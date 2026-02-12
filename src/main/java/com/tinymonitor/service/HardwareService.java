@@ -34,17 +34,14 @@ public class HardwareService {
     public SystemData getCurrentStats() {
         SystemData data = new SystemData();
 
-        // OS & Uptime
         data.setOsName(os.getFamily() + " " + os.getVersionInfo().getVersion());
         data.setUptime(Convertisseur.formatUptime(os.getSystemUptime()));
 
-        // CPU
         data.setCpuName(cpu.getProcessorIdentifier().getName());
         double cpuLoad = cpu.getSystemCpuLoadBetweenTicks(prevTicks) * 100;
         prevTicks = cpu.getSystemCpuLoadTicks();
         data.setCpuUsage(cpuLoad);
 
-        // RAM
         GlobalMemory memory = hal.getMemory();
         long totalRam = memory.getTotal();
         long usedRam = totalRam - memory.getAvailable();
@@ -52,7 +49,6 @@ public class HardwareService {
         data.setRamUsedGb(Convertisseur.toGb(usedRam));
         data.setRamUsagePercent(((double) usedRam / totalRam) * 100);
 
-        // Disk
         FileSystem fs = os.getFileSystem();
         List<OSFileStore> drives = fs.getFileStores();
         if (!drives.isEmpty()) {
@@ -70,7 +66,6 @@ public class HardwareService {
             data.setDiskUsagePercent(((double) usedSpace / totalSpace) * 100);
         }
 
-        // GPU
         List<GraphicsCard> graphicsCards = hal.getGraphicsCards();
         if (!graphicsCards.isEmpty()) {
             data.setGpuName(graphicsCards.getFirst().getName());
@@ -78,10 +73,8 @@ public class HardwareService {
             data.setGpuName("N/A");
         }
 
-        // IP Address (Local only)
         data.setLocalIp(fetchLocalIp());
 
-        // Battery
         List<PowerSource> powerSources = hal.getPowerSources();
         if (!powerSources.isEmpty()) {
             data.setBatteryLevel(powerSources.getFirst().getRemainingCapacityPercent() * 100);
@@ -94,6 +87,40 @@ public class HardwareService {
 
     private String fetchLocalIp() {
         try {
+            java.util.Enumeration<java.net.NetworkInterface> interfaces = java.net.NetworkInterface
+                    .getNetworkInterfaces();
+            while (interfaces.hasMoreElements()) {
+                java.net.NetworkInterface iface = interfaces.nextElement();
+
+                if (iface.isLoopback() || !iface.isUp()) {
+                    continue;
+                }
+
+                java.util.Enumeration<java.net.InetAddress> addresses = iface.getInetAddresses();
+                while (addresses.hasMoreElements()) {
+                    java.net.InetAddress addr = addresses.nextElement();
+
+                    if (addr instanceof java.net.Inet4Address && addr.isSiteLocalAddress()) {
+                        return addr.getHostAddress();
+                    }
+                }
+            }
+
+            interfaces = java.net.NetworkInterface.getNetworkInterfaces();
+            while (interfaces.hasMoreElements()) {
+                java.net.NetworkInterface iface = interfaces.nextElement();
+                if (iface.isLoopback() || !iface.isUp())
+                    continue;
+
+                java.util.Enumeration<java.net.InetAddress> addresses = iface.getInetAddresses();
+                while (addresses.hasMoreElements()) {
+                    java.net.InetAddress addr = addresses.nextElement();
+                    if (addr instanceof java.net.Inet4Address) {
+                        return addr.getHostAddress();
+                    }
+                }
+            }
+
             return InetAddress.getLocalHost().getHostAddress();
         } catch (Exception e) {
             return "N/A";

@@ -13,7 +13,7 @@ public class SystemData {
     private double diskUsagePercent;
     private String gpuName;
     private String localIp;
-    private double batteryLevel; // -1 if no battery
+    private double batteryLevel;
 
     public SystemData() {
     }
