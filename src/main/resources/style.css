@@ -86,3 +86,23 @@
 .window-close-button:hover {
     -fx-text-fill: #4c0102;
 }
+
+.status-tag {
+    -fx-font-size: 10px;
+    -fx-font-weight: 700;
+    -fx-padding: 2px 6px;
+    -fx-background-radius: 4px;
+    -fx-text-fill: white;
+}
+
+.status-on {
+    -fx-background-color: #34c759;
+    /* Green */
+    -fx-opacity: 1.0;
+}
+
+.status-off {
+    -fx-background-color: #3a3a3c;
+    /* Gray */
+    -fx-opacity: 0.5;
+}
