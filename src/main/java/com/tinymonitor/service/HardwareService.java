@@ -8,8 +8,15 @@ import oshi.software.os.FileSystem;
 import oshi.software.os.OSFileStore;
 import oshi.software.os.OperatingSystem;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.InputStreamReader;
 import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.Socket;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class HardwareService {
 
@@ -82,7 +89,81 @@ public class HardwareService {
             data.setBatteryLevel(-1);
         }
 
+        data.setGitBranch(fetchGitBranch());
+        data.setDockerRunning(checkPort(2375) || checkProcess("Docker"));
+        data.setPostgresRunning(checkPort(5432));
+        data.setListeningPorts(fetchActivePorts());
+
         return data;
+    }
+
+    private String fetchGitBranch() {
+        try {
+            ProcessBuilder pb = new ProcessBuilder("git", "rev-parse", "--abbrev-ref", "HEAD");
+            pb.directory(new File(System.getProperty("user.dir")));
+            Process p = pb.start();
+            BufferedReader reader = new BufferedReader(
+                    new InputStreamReader(p.getInputStream()));
+            String branch = reader.readLine();
+            return (branch != null && !branch.isEmpty()) ? branch : "N/A";
+        } catch (Exception e) {
+            return "N/A";
+        }
+    }
+
+    private boolean checkPort(int port) {
+        try (Socket socket = new Socket()) {
+            socket.connect(new InetSocketAddress("localhost", port), 100);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private boolean checkProcess(String name) {
+        return os.getProcesses().stream()
+                .anyMatch(p -> p.getName().toLowerCase().contains(name.toLowerCase()));
+    }
+
+    private String fetchActivePorts() {
+        // Liste des ports typiquement utilisés par les devs
+        java.util.Set<Integer> devPorts = java.util.Set.of(
+                80, 443, 3000, 3001, 3306, 4000, 4200, 5000, 5173, 5432,
+                6379, 7000, 8000, 8080, 8081, 9000, 9090, 9200, 27017);
+
+        if (os.getFamily().toLowerCase().contains("mac")) {
+            try {
+                ProcessBuilder pb = new ProcessBuilder("sh", "-c",
+                        "lsof -iTCP -sTCP:LISTEN -P -n | awk '{print $9}' | cut -d: -f2 | sort -u");
+                Process p = pb.start();
+                BufferedReader reader = new BufferedReader(new InputStreamReader(p.getInputStream()));
+                List<String> activeDevPorts = new ArrayList<>();
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    try {
+                        int port = Integer.parseInt(line.trim());
+                        if (devPorts.contains(port)) {
+                            activeDevPorts.add(String.valueOf(port));
+                        }
+                    } catch (NumberFormatException ignored) {
+                    }
+                }
+                if (activeDevPorts.isEmpty())
+                    return "None";
+                return String.join(", ", activeDevPorts);
+            } catch (Exception e) {
+                // Fallback
+            }
+        }
+
+        // Fallback or non-mac
+        List<String> active = new ArrayList<>();
+        for (int port : devPorts) {
+            if (checkPort(port)) {
+                active.add(String.valueOf(port));
+            }
+        }
+        return active.isEmpty() ? "None" : String.join(", ", active);
     }
 
     private String fetchLocalIp() {

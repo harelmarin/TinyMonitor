@@ -14,6 +14,10 @@ public class SystemData {
     private String gpuName;
     private String localIp;
     private double batteryLevel;
+    private String gitBranch;
+    private boolean dockerRunning;
+    private boolean postgresRunning;
+    private String listeningPorts;
 
     public SystemData() {
     }
@@ -120,5 +124,37 @@ public class SystemData {
 
     public void setBatteryLevel(double batteryLevel) {
         this.batteryLevel = batteryLevel;
+    }
+
+    public String getGitBranch() {
+        return gitBranch;
+    }
+
+    public void setGitBranch(String gitBranch) {
+        this.gitBranch = gitBranch;
+    }
+
+    public boolean isDockerRunning() {
+        return dockerRunning;
+    }
+
+    public void setDockerRunning(boolean dockerRunning) {
+        this.dockerRunning = dockerRunning;
+    }
+
+    public boolean isPostgresRunning() {
+        return postgresRunning;
+    }
+
+    public void setPostgresRunning(boolean postgresRunning) {
+        this.postgresRunning = postgresRunning;
+    }
+
+    public String getListeningPorts() {
+        return listeningPorts;
+    }
+
+    public void setListeningPorts(String listeningPorts) {
+        this.listeningPorts = listeningPorts;
     }
 }

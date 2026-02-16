@@ -1,7 +1,6 @@
 package com.tinymonitor.gui;
 
 import com.tinymonitor.service.HardwareService;
-import com.tinymonitor.model.SystemData;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -108,12 +107,27 @@ public class MainWindow {
         ProgressBar batteryBar = new ProgressBar(0.84);
         VBox batteryBox = createStatBox("BATTERY", batteryValue, batteryBar);
 
+        // Dev Section
+        Label gitLabel = new Label("Git: master");
+        gitLabel.getStyleClass().add("label");
+
+        HBox servicesBox = new HBox(15);
+        Label dockerStatus = new Label("Docker");
+        Label postgresStatus = new Label("Postgres");
+        dockerStatus.getStyleClass().add("status-tag");
+        postgresStatus.getStyleClass().add("status-tag");
+        servicesBox.getChildren().addAll(dockerStatus, postgresStatus);
+
+        Label portsLabel = new Label("Ports Actifs: Scannage...");
+        portsLabel.getStyleClass().add("label");
+        portsLabel.setStyle("-fx-font-size: 10px; -fx-opacity: 0.8; -fx-font-weight: bold;");
+
         controller = new MainController(osLabel, uptimeLabel, cpuValue, cpuBar, ramValue, ramBar,
                 diskValue, diskBar, gpuLabel, localIpLabel,
-                batteryValue, batteryBar);
+                batteryValue, batteryBar, gitLabel, dockerStatus, postgresStatus, portsLabel);
 
         root.getChildren().addAll(headerBox, osLabel, uptimeLabel, cpuBox, ramBox, diskBox, gpuLabel, localIpLabel,
-                batteryBox);
+                batteryBox, gitLabel, servicesBox, portsLabel);
 
         updateScene(root);
         stage.setAlwaysOnTop(true);

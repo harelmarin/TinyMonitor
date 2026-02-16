@@ -25,10 +25,16 @@ public class MainController {
     private final Label batteryValue;
     private final ProgressBar batteryBar;
 
+    private final Label gitLabel;
+    private final Label dockerStatus;
+    private final Label postgresStatus;
+    private final Label portsLabel;
+
     public MainController(Label osLabel, Label uptimeLabel, Label cpuValue, ProgressBar cpuBar,
             Label ramValue, ProgressBar ramBar, Label diskValue, ProgressBar diskBar,
             Label gpuLabel, Label localIpLabel,
-            Label batteryValue, ProgressBar batteryBar) {
+            Label batteryValue, ProgressBar batteryBar,
+            Label gitLabel, Label dockerStatus, Label postgresStatus, Label portsLabel) {
         this.osLabel = osLabel;
         this.uptimeLabel = uptimeLabel;
         this.cpuValue = cpuValue;
@@ -41,6 +47,10 @@ public class MainController {
         this.localIpLabel = localIpLabel;
         this.batteryValue = batteryValue;
         this.batteryBar = batteryBar;
+        this.gitLabel = gitLabel;
+        this.dockerStatus = dockerStatus;
+        this.postgresStatus = postgresStatus;
+        this.portsLabel = portsLabel;
     }
 
     public void updateView(SystemData stats) {
@@ -71,6 +81,20 @@ public class MainController {
             setParentVisible(batteryValue, true);
         } else {
             setParentVisible(batteryValue, false);
+        }
+
+        gitLabel.setText("Git: " + stats.getGitBranch());
+        updateStatusStyle(dockerStatus, stats.isDockerRunning());
+        updateStatusStyle(postgresStatus, stats.isPostgresRunning());
+        portsLabel.setText("Ports Actifs: " + stats.getListeningPorts());
+    }
+
+    private void updateStatusStyle(Label label, boolean running) {
+        label.getStyleClass().removeAll("status-on", "status-off");
+        if (running) {
+            label.getStyleClass().add("status-on");
+        } else {
+            label.getStyleClass().add("status-off");
         }
     }
 
