@@ -33,12 +33,12 @@ jobs:
       - name: Build EXE (Windows only)
         if: matrix.os == 'windows-latest'
         run: |
-          jpackage --input target/ --name "TinyMonitor" --main-jar TinyMonitor-1.0-SNAPSHOT.jar --main-class com.tinymonitor.Main --type exe --win-shortcut --win-menu --dest dist/
+          jpackage --input target/ --name "TinyMonitor" --main-jar TinyMonitor-1.0-SNAPSHOT.jar --main-class com.tinymonitor.Main --type exe --win-shortcut --win-menu --icon assets/icons/icon.ico --dest dist/
 
       - name: Build DMG (macOS only)
         if: matrix.os == 'macos-latest'
         run: |
-          jpackage --input target/ --name "TinyMonitor" --main-jar TinyMonitor-1.0-SNAPSHOT.jar --main-class com.tinymonitor.Main --type dmg --dest dist/
+          jpackage --input target/ --name "TinyMonitor" --main-jar TinyMonitor-1.0-SNAPSHOT.jar --main-class com.tinymonitor.Main --type dmg --icon assets/icons/icon.icns --dest dist/
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@v4

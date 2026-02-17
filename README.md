@@ -1,4 +1,4 @@
-# 📊 TinyMonitor
+# <img src="assets/image/logo.png" width="40" height="40" align="center"> TinyMonitor
 
 **TinyMonitor** est un moniteur système léger, performant et élégant conçu en Java. Il offre une vue en temps réel des ressources essentielles de votre machine (CPU, RAM, Disque) dans une interface minimaliste et moderne.
 
